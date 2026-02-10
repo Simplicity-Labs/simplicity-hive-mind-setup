@@ -86,6 +86,12 @@ if [ -n "$WORKSPACE" ]; then
       ln -sf "$SCRIPT_DIR/hive-drive/PROJECTS.md" "$WORKSPACE/PROJECTS.md"
       log "  ✅ PROJECTS.md → $WORKSPACE/PROJECTS.md"
     fi
+
+    # 1b. Symlink standards/ to workspace for easy access
+    if [ -d "$SCRIPT_DIR/hive-drive/standards" ]; then
+      ln -sf "$SCRIPT_DIR/hive-drive/standards" "$WORKSPACE/standards"
+      log "  ✅ standards/ → $WORKSPACE/standards/"
+    fi
     
     # 2. Symlink hive-config.json to agent memory
     mkdir -p "$WORKSPACE/memory"
